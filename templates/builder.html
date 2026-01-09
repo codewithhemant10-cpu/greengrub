@@ -1,0 +1,97 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="text-center mb-4">
+                <h1 class="fw-bold">Smart Meal Builder</h1>
+                <p class="text-muted">Tell us what you need. We'll handle the nutrition.</p>
+            </div>
+
+            <form id="meal-builder-form" class="bg-white p-5 rounded-4 shadow-sm mb-5">
+                <!-- Goal -->
+                <div class="mb-4">
+                    <h5 class="mb-3"><i class="bi bi-bullseye text-success"></i> What is your goal?</h5>
+                    <div class="row g-3">
+                        <div class="col-md-4">
+                            <div class="builder-option">
+                                <input type="radio" class="btn-check" name="goal" id="goal1" value="weight_loss"
+                                    required>
+                                <label for="goal1" class="text-center">
+                                    <i class="bi bi-feather d-block h3"></i> Weight Loss
+                                </label>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="builder-option">
+                                <input type="radio" class="btn-check" name="goal" id="goal2" value="muscle_gain">
+                                <label for="goal2" class="text-center">
+                                    <i class="bi bi-arm-flex d-block h3"></i> Muscle Gain
+                                </label>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="builder-option">
+                                <input type="radio" class="btn-check" name="goal" id="goal3" value="balanced" checked>
+                                <label for="goal3" class="text-center">
+                                    <i class="bi bi-heart d-block h3"></i> Balanced
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Type -->
+                <div class="mb-4">
+                    <h5 class="mb-3"><i class="bi bi-basket text-success"></i> Meal Preference</h5>
+                    <select class="form-select form-select-lg" name="type">
+                        <option value="any">Surprise Me (Any)</option>
+                        <option value="bowl">Warm Bowl</option>
+                        <option value="salad">Fresh Salad</option>
+                        <option value="wrap">Wrap</option>
+                    </select>
+                </div>
+
+                <!-- Calories -->
+                <div class="mb-4">
+                    <h5 class="mb-3"><i class="bi bi-speedometer2 text-success"></i> Calorie Range</h5>
+                    <div class="row">
+                        <div class="col-6">
+                            <label class="form-label small text-muted">Min</label>
+                            <input type="number" class="form-control" name="cal_min" value="300" min="0">
+                        </div>
+                        <div class="col-6">
+                            <label class="form-label small text-muted">Max</label>
+                            <input type="number" class="form-control" name="cal_max" value="800" max="1500">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Allergies -->
+                <div class="mb-4">
+                    <h5 class="mb-3"><i class="bi bi-exclamation-triangle text-success"></i> Allergies</h5>
+                    <select class="form-select" name="allergy">
+                        <option value="none" selected>None</option>
+                        <option value="nuts">Nuts</option>
+                        <option value="dairy">Dairy</option>
+                        <option value="gluten">Gluten</option>
+                        <option value="soy">Soy</option>
+                        <option value="fish">Fish/Shellfish</option>
+                    </select>
+                </div>
+
+                <div class="d-grid">
+                    <button type="submit" class="btn btn-success btn-lg rounded-pill py-3">
+                        <i class="bi bi-magic"></i> Generate Recommendation
+                    </button>
+                </div>
+            </form>
+
+            <!-- Result Area -->
+            <div id="builder-result" style="display: none;"></div>
+
+        </div>
+    </div>
+</div>
+{% endblock %}

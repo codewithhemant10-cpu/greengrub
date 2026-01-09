@@ -1,0 +1,129 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row mb-4">
+        <div class="col-md-8">
+            <h1 class="fw-bold">Welcome Back! <span class="h4 text-muted">Here's your nutritional snapshot.</span></h1>
+        </div>
+        <div class="col-md-4 text-md-end">
+            <span class="badge bg-success p-2">Premium Member</span>
+        </div>
+    </div>
+
+    <!-- Stats Row -->
+    <div class="row g-4 mb-5">
+        <div class="col-md-3">
+            <div class="stat-card h-100 border-start border-5 border-success">
+                <h6 class="text-uppercase text-secondary mb-2">Today's Calories</h6>
+                <div class="d-flex align-items-end">
+                    <h2 class="fw-bold mb-0 text-dark">{{ total_calories }}</h2>
+                    <span class="small text-muted ms-2">/ 2000 kcal</span>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="stat-card h-100 border-start border-5 border-info">
+                <h6 class="text-uppercase text-secondary mb-2">Protein Intake</h6>
+                <div class="d-flex align-items-end">
+                    <h2 class="fw-bold mb-0 text-dark">45g</h2>
+                    <span class="small text-muted ms-2">/ 120g Goal</span>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="stat-card h-100 border-start border-5 border-warning">
+                <h6 class="text-uppercase text-secondary mb-2">Plastic Saved</h6>
+                <div class="d-flex align-items-end">
+                    <h2 class="fw-bold mb-0 text-dark">12</h2>
+                    <span class="small text-muted ms-2">bottles equiv.</span>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="stat-card h-100 border-start border-5 border-primary">
+                <h6 class="text-uppercase text-secondary mb-2">Streak</h6>
+                <div class="d-flex align-items-end">
+                    <h2 class="fw-bold mb-0 text-dark">5 Days</h2>
+                    <span class="small text-muted ms-2">Keep it up!</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <!-- Recent Orders -->
+        <div class="col-lg-8 mb-4">
+            <div class="card shadow-sm border-0">
+                <div class="card-header bg-white py-3">
+                    <h5 class="mb-0 fw-bold">Recent Meals</h5>
+                </div>
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle mb-0">
+                            <thead class="bg-light">
+                                <tr>
+                                    <th class="ps-4">Item</th>
+                                    <th>Calories</th>
+                                    <th>Date</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% if orders %}
+                                {% for order in orders %}
+                                <tr>
+                                    <td class="ps-4 fw-bold">{{ order['name'] }}</td>
+                                    <td>{{ order['calories'] }} kcal</td>
+                                    <td>{{ order['timestamp'] }}</td>
+                                    <td><span class="badge bg-success rounded-pill">Completed</span></td>
+                                </tr>
+                                {% endfor %}
+                                {% else %}
+                                <tr>
+                                    <td colspan="4" class="text-center py-4 text-muted">No orders yet. Go build a meal!
+                                    </td>
+                                </tr>
+                                {% endif %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Weekly Progress Mockup -->
+        <div class="col-lg-4 mb-4">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-header bg-white py-3">
+                    <h5 class="mb-0 fw-bold">Weekly Goal</h5>
+                </div>
+                <div class="card-body">
+                    <div class="mb-4">
+                        <div class="d-flex justify-content-between mb-1">
+                            <span class="small fw-bold">Calorie Adherence</span>
+                            <span class="small text-muted">85%</span>
+                        </div>
+                        <div class="progress" style="height: 6px;">
+                            <div class="progress-bar bg-success" role="progressbar" style="width: 85%"></div>
+                        </div>
+                    </div>
+                    <div class="mb-4">
+                        <div class="d-flex justify-content-between mb-1">
+                            <span class="small fw-bold">Macros Balance</span>
+                            <span class="small text-muted">92%</span>
+                        </div>
+                        <div class="progress" style="height: 6px;">
+                            <div class="progress-bar bg-info" role="progressbar" style="width: 92%"></div>
+                        </div>
+                    </div>
+                    <div class="alert alert-light border d-flex align-items-center" role="alert">
+                        <i class="bi bi-lightbulb text-warning fs-4 me-3"></i>
+                        <small>Tip: Try a high-protein bowl tomorrow to hit your weekly target!</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

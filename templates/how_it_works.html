@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="text-center mb-5">
+        <h1 class="fw-bold">How It Works</h1>
+        <p class="lead text-muted">From your phone to your fork in 4 simple steps.</p>
+    </div>
+
+    <div class="row g-5 mb-5 pb-5">
+        <div class="col-md-3 text-center fade-in-section">
+            <div class="step-number mx-auto">1</div>
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <i class="bi bi-phone text-success display-1 mb-3"></i>
+                    <h4>You Choose</h4>
+                    <p class="small text-muted">Input your dietary goals, allergies, and calorie needs into our app or
+                        kiosk.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 text-center fade-in-section" style="transition-delay: 0.2s;">
+            <div class="step-number mx-auto">2</div>
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <i class="bi bi-cpu text-success display-1 mb-3"></i>
+                    <h4>AI Analyzes</h4>
+                    <p class="small text-muted">Our nutritional engine selects the optimal ingredients to match your
+                        profile.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 text-center fade-in-section" style="transition-delay: 0.4s;">
+            <div class="step-number mx-auto">3</div>
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <i class="bi bi-box-seam text-success display-1 mb-3"></i>
+                    <h4>Pod Prepares</h4>
+                    <p class="small text-muted">Robotic arms assemble your bowl using fresh ingredients in a sealed
+                        environment.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 text-center fade-in-section" style="transition-delay: 0.6s;">
+            <div class="step-number mx-auto">4</div>
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <i class="bi bi-emoji-smile text-success display-1 mb-3"></i>
+                    <h4>You Enjoy</h4>
+                    <p class="small text-muted">Pick up your warm, personalized meal in sustainable packaging.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="mt-5 pt-5">
+        <div class="row align-items-center bg-white rounded-4 p-5 shadow-sm fade-in-section">
+            <div class="col-md-6">
+                <h2 class="fw-bold">Smart Inventory Technology</h2>
+                <p>Our pods monitor ingredient freshness in real-time. By using predictive algorithms, we reduce food
+                    waste
+                    by up to 40% compared to traditional restaurants.</p>
+                <a href="{{ url_for('corporate') }}" class="btn btn-outline-success rounded-pill">Deploy at your
+                    Campus</a>
+            </div>
+            <div class="col-md-6 text-center">
+                <i class="bi bi-graph-up-arrow display-1 text-muted opacity-25"></i>
+            </div>
+        </div>
+    </div>
+    {% endblock %}
